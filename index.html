@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercedes-Benz CLE Coupé — Configurador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080a;
+      --panel: #0f1217;
+      --card: #151921;
+      --border: rgba(255,255,255,0.1);
+      --text: #f4f5f7;
+      --muted: #9aa3b2;
+      --accent: #d4b079;
+      --danger: #d93838;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #171c26 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(7,8,10,0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .star {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #e6e9ef;
+      display: grid;
+      place-items: center;
+    }
+    .price-pill {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .price-pill strong {
+      color: var(--text);
+      font-size: 16px;
+      margin-left: 6px;
+    }
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 12px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 500px;
+    }
+    .layout {
+      max-width: 1280px;
+      margin: 22px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .stage {
+      position: sticky;
+      top: 76px;
+      background: linear-gradient(180deg, #161b24 0%, #0b0d11 66%, #060708 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px 20px;
+      overflow: hidden;
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,176,121,0.4);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .car-wrap {
+      position: relative;
+      padding: 18px 0 8px;
+    }
+    .car-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 28px 34px rgba(0,0,0,0.7));
+      transition: all 0.35s ease;
+    }
+    .floor-glow {
+      height: 16px;
+      width: 82%;
+      margin: -6px auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0) 70%);
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .spec-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .spec-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .spec-item strong {
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .group-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .group-title h2 {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .group-title small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .option-list {
+      display: grid;
+      gap: 8px;
+    }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .option:hover { border-color: rgba(255,255,255,0.28); }
+    .option.active {
+      border-color: var(--accent);
+      background: rgba(212,176,121,0.09);
+    }
+    .option .meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .option .price { font-size: 13px; color: var(--accent); white-space: nowrap; margin-left: 12px; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s;
+    }
+    .swatch.active {
+      border-color: var(--accent);
+      background: rgba(212,176,121,0.09);
+    }
+    .dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .swatch-info strong { display: block; font-size: 12.5px; font-weight: 500; }
+    .swatch-info span { font-size: 11px; color: var(--muted); }
+    .dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9,11,15,0.92);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      z-index: 40;
+    }
+    .dock-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .dock-metrics {
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+    }
+    .dock-metrics span { font-size: 11px; color: var(--muted); display: block; text-transform: uppercase; letter-spacing: 0.08em; }
+    .dock-metrics strong { font-size: 20px; font-weight: 600; }
+    .btn {
+      background: var(--text);
+      color: #0b0d11;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-right: 8px;
+    }
+    dialog {
+      margin: auto;
+      background: #0f1217;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      max-width: 560px;
+      width: 92%;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.72); backdrop-filter: blur(4px); }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+    .sum-row.total {
+      border-bottom: none;
+      border-top: 1px solid var(--accent);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .code-box {
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #171c25;
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .stage { position: static; }
+      .spec-strip { grid-template-columns: repeat(2, 1fr); }
+      .dock-inner { flex-direction: column; align-items: stretch; }
+      .dock-metrics { justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="star">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 2.5L12 12M12 12L4 17.2M12 12L20 17.2" />
+        </svg>
+      </div>
+      <span>Mercedes-Benz · CLE Coupé</span>
+    </div>
+    <div class="price-pill">Precio configurado <strong id="headerPrice">62.900 €</strong></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Edición Digital · Estudio de Configuración</div>
+      <h1>Mercedes-Benz CLE Coupé</h1>
+    </div>
+    <p class="hero-sub">Personaliza motorización, pintura metalizada, llantas AMG, Paquete Night y acabados interiores con vista lateral reactiva y cálculo de cuota mensual en tiempo real.</p>
+  </section>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="stage-top">
+        <span id="stageLabel">CLE 200 · Gris Grafito Metalizado</span>
+        <span class="badge" id="stageBadge">AMG Line</span>
+      </div>
+
+      <div class="car-wrap">
+        <svg class="car-svg" viewBox="0 0 920 340" xmlns="http://www.w3.org/2000/svg" aria-label="Vista lateral Mercedes-Benz CLE Coupé">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" id="gradTop" stop-color="#8c939e" />
+              <stop offset="48%" id="gradMid" stop-color="#4e5560" />
+              <stop offset="100%" id="gradBot" stop-color="#22262d" />
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2c3747" />
+              <stop offset="55%" stop-color="#11161e" />
+              <stop offset="100%" stop-color="#07090d" />
+            </linearGradient>
+            <linearGradient id="headlightGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#a8d1ff" stop-opacity="0.35" />
+            </linearGradient>
+            <linearGradient id="taillightGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff2e2e" />
+              <stop offset="100%" stop-color="#7d0b0b" />
+            </linearGradient>
+          </defs>
+
+          <path id="carBody" d="M74 226 C64 202 72 178 106 168 L178 152 C245 128 320 92 430 88 C535 84 622 104 714 148 L828 164 C858 170 872 192 868 218 L858 232 L780 238 A64 64 0 0 0 652 238 L314 238 A64 64 0 0 0 186 238 L102 236 Z" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+          <path d="M138 182 Q445 162 790 178" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+          <path d="M292 214 Q478 220 662 212" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="3" />
+          <path d="M306 146 C348 112 406 100 478 100 C556 100 622 118 672 146 Z" fill="url(#glassGrad)" />
+          <path id="windowTrim" d="M306 146 C348 112 406 100 478 100 C556 100 622 118 672 146 Z" fill="none" stroke="#cfd5de" stroke-width="3" />
+          <line x1="484" y1="100" x2="496" y2="146" stroke="#0d1015" stroke-width="7" />
+          <path id="seatHint" d="M402 145 C406 126 420 120 434 128 L442 145 Z" fill="#1b1d22" opacity="0.85" />
+          <path id="seatHint2" d="M548 145 C552 128 566 124 578 131 L584 145 Z" fill="#1b1d22" opacity="0.75" />
+          <path d="M84 176 L146 168 L138 184 L82 190 Z" fill="url(#headlightGrad)" />
+          <path d="M812 168 L858 176 L856 190 L806 184 Z" fill="url(#taillightGrad)" />
+          <path id="mirrorCap" d="M322 148 Q334 138 352 144 L344 156 L320 154 Z" fill="#4e5560" stroke="rgba(255,255,255,0.22)" />
+          <rect x="518" y="168" width="38" height="6" rx="3" fill="rgba(255,255,255,0.35)" />
+
+          <g transform="translate(250,236)">
+            <circle r="56" fill="#0d0f13" />
+            <circle r="41" fill="#1e222a" stroke="#b9c0cc" stroke-width="3" id="frontRimOuter" />
+            <g id="frontSpokes"></g>
+            <path id="frontCaliper" d="M22 -14 A26 26 0 0 1 22 14 L13 10 A16 16 0 0 0 13 -10 Z" fill="#8b929d" />
+            <circle r="10" fill="#0b0d11" stroke="#d4b079" stroke-width="1.5" />
+          </g>
+          <g transform="translate(716,236)">
+            <circle r="56" fill="#0d0f13" />
+            <circle r="41" fill="#1e222a" stroke="#b9c0cc" stroke-width="3" id="rearRimOuter" />
+            <g id="rearSpokes"></g>
+            <path id="rearCaliper" d="M-22 -14 A26 26 0 0 0 -22 14 L-13 10 A16 16 0 0 1 -13 -10 Z" fill="#8b929d" />
+            <circle r="10" fill="#0b0d11" stroke="#d4b079" stroke-width="1.5" />
+          </g>
+
+          <path id="lowerTrim" d="M104 233 L184 234 M314 234 L650 234 M782 234 L856 230" stroke="#cfd5de" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div class="floor-glow"></div>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-item"><span>Potencia</span><strong id="specPower">204 CV</strong></div>
+        <div class="spec-item"><span>0–100 km/h</span><strong id="specAccel">7,4 s</strong></div>
+        <div class="spec-item"><span>Consumo WLTP</span><strong id="specCons">6,4 l/100</strong></div>
+        <div class="spec-item"><span>Cuota est. (48 m)</span><strong id="specMonthly">689 €/mes</strong></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="group">
+        <div class="group-title"><h2>Motorización</h2><small>Híbrido ligero 48V</small></div>
+        <div class="option-list" id="engineList"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><h2>Pintura Exterior</h2><small>Metalizada / MANUFAKTUR</small></div>
+        <div class="swatches" id="paintList"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><h2>Llantas AMG</h2><small>Aleación ligera</small></div>
+        <div class="option-list" id="wheelList"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><h2>Tapicería Interior</h2><small>Cuero y molduras</small></div>
+        <div class="swatches" id="interiorList"></div>
+      </div>
+      <div class="group">
+        <div class="group-title"><h2>Paquetes y Opciones</h2><small>Selección múltiple</small></div>
+        <div class="option-list" id="packList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock">
+    <div class="dock-inner">
+      <div class="dock-metrics">
+        <div><span>Total configurado</span><strong id="dockTotal">62.900 €</strong></div>
+        <div><span>Entrada 20%</span><strong id="dockDown">12.580 €</strong></div>
+        <div><span>Cuota 48 meses</span><strong id="dockMonthly">689 €/mes</strong></div>
+      </div>
+      <div>
+        <button class="btn btn-ghost" id="resetBtn">Restablecer</button>
+        <button class="btn" id="summaryBtn">Ver resumen completo</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="summaryModal">
+    <div class="modal-head">
+      <h3>Tu CLE Coupé</h3>
+      <button class="btn btn-ghost" id="closeModal" style="margin:0;padding:6px 14px;">Cerrar</button>
+    </div>
+    <div id="summaryRows"></div>
+    <div class="code-box">
+      <span id="buildCode">CLE-200-GRA-W19-NEG</span>
+      <button class="btn btn-ghost" id="copyCode" style="margin:0;padding:5px 10px;font-size:11px;">Copiar código</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="btn btn-ghost" onclick="window.print()">Imprimir ficha PDF</button>
+      <button class="btn" id="saveBtn">Guardar configuración</button>
+    </div>
+  </dialog>
+
+  <script>
+    const engines = [
+      { id: '200', name: 'CLE 200', meta: '2.0 Turbo MHEV · Tracción trasera', power: '204 CV', accel: '7,4 s', cons: '6,4 l/100', price: 62900 },
+      { id: '220d', name: 'CLE 220 d', meta: '2.0 Diésel MHEV · Tracción trasera', power: '197 CV', accel: '7,5 s', cons: '4,7 l/100', price: 64200 },
+      { id: '300', name: 'CLE 300 4MATIC', meta: '2.0 Turbo MHEV · Tracción integral', power: '258 CV', accel: '6,2 s', cons: '7,1 l/100', price: 70900 },
+      { id: '450', name: 'CLE 450 4MATIC', meta: '3.0 L6 MHEV · Tracción integral', power: '381 CV', accel: '4,4 s', cons: '8,2 l/100', price: 86500 },
+    ];
+    const paints = [
+      { id: 'grafito', name: 'Gris Grafito', top: '#8c939e', mid: '#4e5560', bot: '#22262d', price: 0, note: 'Serie' },
+      { id: 'obsidiana', name: 'Negro Obsidiana', top: '#4a4f57', mid: '#17191d', bot: '#07080a', price: 1150, note: 'Metalizado' },
+      { id: 'selenita', name: 'Plata Alta Tecnología', top: '#e4e8ee', mid: '#9ea6b2', bot: '#565d68', price: 1150, note: 'Metalizado' },
+      { id: 'espectral', name: 'Azul Espectral', top: '#4f7bb5', mid: '#1b3d6d', bot: '#0a1930', price: 1290, note: 'Metalizado' },
+      { id: 'patagonia', name: 'Rojo Patagonia', top: '#c43e49', mid: '#7d151e', bot: '#39070b', price: 1850, note: 'MANUFAKTUR' },
+      { id: 'alpino', name: 'Gris Alpino', top: '#cfd3d6', mid: '#8e9499', bot: '#4a4f54', price: 2450, note: 'MANUFAKTUR' },
+    ];
+    const wheels = [
+      { id: 'w18', name: '18" 5 radios dobles', meta: 'Aerodinámicas en negro/pulido', spokes: 5, rim: '#b9c0cc', price: 0 },
+      { id: 'w19', name: '19" AMG multirradio', meta: 'Gris tantalio con pestaña pulida', spokes: 10, rim: '#cfd5de', price: 1450 },
+      { id: 'w20', name: '20" AMG forjadas', meta: 'Negro mate con borde diamantado', spokes: 14, rim: '#6e737c', price: 2950 },
+    ];
+    const interiors = [
+      { id: 'negro', name: 'Cuero Negro', color: '#1b1d22', price: 0, note: 'ARTICO / Microcut' },
+      { id: 'siena', name: 'Marrón Siena', color: '#6b3e26', price: 1650, note: 'Cuero natural' },
+      { id: 'macchiato', name: 'Beige Macchiato', color: '#cbb99d', price: 1650, note: 'Cuero natural' },
+      { id: 'rojo', name: 'Rojo Power / Negro', color: '#8f2428', price: 2100, note: 'Cuero AMG' },
+    ];
+    const packs = [
+      { id: 'night', name: 'Paquete Night', meta: 'Molduras, retrovisores y labio inferior en negro brillante', price: 980 },
+      { id: 'calipers', name: 'Pinzas de freno rojas AMG', meta: 'Pinzas deportivas pintadas en rojo con distintivo', price: 620 },
+      { id: 'burmester', name: 'Burmester 3D Surround', meta: 'Sistema de sonido 710W con Dolby Atmos', price: 1490 },
+      { id: 'panoramic', name: 'Techo corredizo panorámico', meta: 'Cristal tintado con cortinilla eléctrica', price: 1920 },
+    ];
+
+    const state = {
+      engine: engines[0], paint: paints[0], wheel: wheels[1], interior: interiors[0], packs: new Set(['night']),
+    };
+    const fmt = (n) => n.toLocaleString('es-ES') + ' €';
+
+    function drawSpokes(elId, count, color) {
+      const g = document.getElementById(elId);
+      g.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const a = (360 / count) * i;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', '0'); line.setAttribute('y1', '-11');
+        line.setAttribute('x2', '0'); line.setAttribute('y2', '-39');
+        line.setAttribute('stroke', color);
+        line.setAttribute('stroke-width', count > 10 ? '2.2' : '4');
+        line.setAttribute('transform', `rotate(${a})`);
+        g.appendChild(line);
+      }
+    }
+
+    function totalPrice() {
+      let t = state.engine.price + state.paint.price + state.wheel.price + state.interior.price;
+      packs.forEach(p => { if (state.packs.has(p.id)) t += p.price; });
+      return t;
+    }
+
+    function monthlyEst(total) {
+      const down = total * 0.2, residual = total * 0.42, r = 0.059 / 12, n = 48;
+      const pv = total - down - residual / Math.pow(1 + r, n);
+      return Math.round(pv * (r / (1 - Math.pow(1 + r, -n))));
+    }
+
+    function render() {
+      const total = totalPrice(), monthly = monthlyEst(total), down = Math.round(total * 0.2);
+      document.getElementById('headerPrice').textContent = fmt(total);
+      document.getElementById('dockTotal').textContent = fmt(total);
+      document.getElementById('dockDown').textContent = fmt(down);
+      document.getElementById('dockMonthly').textContent = `${monthly.toLocaleString('es-ES')} €/mes`;
+      document.getElementById('specPower').textContent = state.engine.power;
+      document.getElementById('specAccel').textContent = state.engine.accel;
+      document.getElementById('specCons').textContent = state.engine.cons;
+      document.getElementById('specMonthly').textContent = `${monthly.toLocaleString('es-ES')} €/mes`;
+      document.getElementById('stageLabel').textContent = `${state.engine.name} · ${state.paint.name}`;
+      document.getElementById('stageBadge').textContent = state.packs.has('night') ? 'AMG Line · Night' : 'AMG Line';
+      document.getElementById('gradTop').setAttribute('stop-color', state.paint.top);
+      document.getElementById('gradMid').setAttribute('stop-color', state.paint.mid);
+      document.getElementById('gradBot').setAttribute('stop-color', state.paint.bot);
+      const trimColor = state.packs.has('night') ? '#101216' : '#cfd5de';
+      document.getElementById('windowTrim').setAttribute('stroke', trimColor);
+      document.getElementById('lowerTrim').setAttribute('stroke', trimColor);
+      document.getElementById('mirrorCap').setAttribute('fill', state.packs.has('night') ? '#101216' : state.paint.mid);
+      const calColor = state.packs.has('calipers') ? '#d93838' : '#8b929d';
+      document.getElementById('frontCaliper').setAttribute('fill', calColor);
+      document.getElementById('rearCaliper').setAttribute('fill', calColor);
+      document.getElementById('seatHint').setAttribute('fill', state.interior.color);
+      document.getElementById('seatHint2').setAttribute('fill', state.interior.color);
+      document.getElementById('frontRimOuter').setAttribute('stroke', state.wheel.rim);
+      document.getElementById('rearRimOuter').setAttribute('stroke', state.wheel.rim);
+      drawSpokes('frontSpokes', state.wheel.spokes, state.wheel.rim);
+      drawSpokes('rearSpokes', state.wheel.spokes, state.wheel.rim);
+
+      document.getElementById('engineList').innerHTML = engines.map(e => `
+        <button class="option ${state.engine.id===e.id?'active':''}" data-engine="${e.id}">
+          <div><strong>${e.name}</strong><span class="meta">${e.meta} · ${e.power}</span></div>
+          <span class="price">${fmt(e.price)}</span>
+        </button>`).join('');
+      document.getElementById('paintList').innerHTML = paints.map(p => `
+        <button class="swatch ${state.paint.id===p.id?'active':''}" data-paint="${p.id}">
+          <span class="dot" style="background:linear-gradient(135deg,${p.top},${p.mid},${p.bot})"></span>
+          <div class="swatch-info"><strong>${p.name}</strong><span>${p.price ? '+'+fmt(p.price) : p.note}</span></div>
+        </button>`).join('');
+      document.getElementById('wheelList').innerHTML = wheels.map(w => `
+        <button class="option ${state.wheel.id===w.id?'active':''}" data-wheel="${w.id}">
+          <div><strong>${w.name}</strong><span class="meta">${w.meta}</span></div>
+          <span class="price">${w.price ? '+'+fmt(w.price) : 'Serie'}</span>
+        </button>`).join('');
+      document.getElementById('interiorList').innerHTML = interiors.map(i => `
+        <button class="swatch ${state.interior.id===i.id?'active':''}" data-interior="${i.id}">
+          <span class="dot" style="background:${i.color}"></span>
+          <div class="swatch-info"><strong>${i.name}</strong><span>${i.price ? '+'+fmt(i.price) : i.note}</span></div>
+        </button>`).join('');
+      document.getElementById('packList').innerHTML = packs.map(p => `
+        <button class="option ${state.packs.has(p.id)?'active':''}" data-pack="${p.id}">
+          <div><strong>${p.name}</strong><span class="meta">${p.meta}</span></div>
+          <span class="price">+${fmt(p.price)}</span>
+        </button>`).join('');
+
+      document.querySelectorAll('[data-engine]').forEach(el => el.onclick = () => { state.engine = engines.find(x => x.id === el.dataset.engine); render(); });
+      document.querySelectorAll('[data-paint]').forEach(el => el.onclick = () => { state.paint = paints.find(x => x.id === el.dataset.paint); render(); });
+      document.querySelectorAll('[data-wheel]').forEach(el => el.onclick = () => { state.wheel = wheels.find(x => x.id === el.dataset.wheel); render(); });
+      document.querySelectorAll('[data-interior]').forEach(el => el.onclick = () => { state.interior = interiors.find(x => x.id === el.dataset.interior); render(); });
+      document.querySelectorAll('[data-pack]').forEach(el => el.onclick = () => {
+        const id = el.dataset.pack;
+        state.packs.has(id) ? state.packs.delete(id) : state.packs.add(id);
+        render();
+      });
+    }
+
+    const modal = document.getElementById('summaryModal');
+    document.getElementById('summaryBtn').onclick = () => {
+      const total = totalPrice();
+      const rows = [
+        [state.engine.name, fmt(state.engine.price)],
+        [`Pintura: ${state.paint.name}`, state.paint.price ? '+'+fmt(state.paint.price) : 'Incluida'],
+        [`Llantas: ${state.wheel.name}`, state.wheel.price ? '+'+fmt(state.wheel.price) : 'Incluidas'],
+        [`Interior: ${state.interior.name}`, state.interior.price ? '+'+fmt(state.interior.price) : 'Incluido'],
+        ...packs.filter(p => state.packs.has(p.id)).map(p => [p.name, '+'+fmt(p.price)])
+      ];
+      document.getElementById('summaryRows').innerHTML = rows.map(r => `<div class="sum-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('') +
+        `<div class="sum-row total"><span>Precio total estimado</span><span>${fmt(total)}</span></div>`;
+      document.getElementById('buildCode').textContent = `CLE-${state.engine.id.toUpperCase()}-${state.paint.id.slice(0,3).toUpperCase()}-${state.wheel.id.toUpperCase()}-${state.interior.id.slice(0,3).toUpperCase()}`;
+      modal.showModal();
+    };
+    document.getElementById('closeModal').onclick = () => modal.close();
+    document.getElementById('copyCode').onclick = () => {
+      navigator.clipboard.writeText(document.getElementById('buildCode').textContent);
+      document.getElementById('copyCode').textContent = 'Copiado';
+      setTimeout(() => document.getElementById('copyCode').textContent = 'Copiar código', 1400);
+    };
+    document.getElementById('saveBtn').onclick = () => {
+      localStorage.setItem('cle_config_saved', JSON.stringify({
+        engine: state.engine.id, paint: state.paint.id, wheel: state.wheel.id,
+        interior: state.interior.id, packs: [...state.packs]
+      }));
+      document.getElementById('saveBtn').textContent = 'Guardada';
+      setTimeout(() => document.getElementById('saveBtn').textContent = 'Guardar configuración', 1400);
+    };
+    document.getElementById('resetBtn').onclick = () => {
+      state.engine = engines[0]; state.paint = paints[0]; state.wheel = wheels[1];
+      state.interior = interiors[0]; state.packs = new Set(['night']);
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
